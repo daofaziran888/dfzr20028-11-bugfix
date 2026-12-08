@@ -18,6 +18,7 @@ import * as expert from './expert'
 import * as donation from './donation'
 import * as env_data from './env_data'
 import * as exportDomain from './export'
+import * as fieldRecord from './field-record'
 
 const DOMAINS = {
   tree,
@@ -40,6 +41,7 @@ const DOMAINS = {
   donation,
   env_data,
   export: exportDomain,
+  'field-record': fieldRecord,
 }
 
 export function domainFor(key: string) {

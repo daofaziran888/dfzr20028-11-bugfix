@@ -66,6 +66,10 @@ export function runAction(key: string, id: number, action: string): ActionResult
       return { ok: false, message: hold.message }
     }
   }
+  // 已归档（已确认）的现场记录已锚定原施药，任何后续状态流转都禁止，防止被另一轮施药挪走。
+  if (key === 'field-record' && String(rows[index].status) === '已确认') {
+    return { ok: false, message: '现场记录已归档，归属已锁定，不能再执行「' + action + '」' }
+  }
   const lastStatus = meta.statuses[meta.statuses.length - 1]
   const updated: EntryRow = {
     ...rows[index],

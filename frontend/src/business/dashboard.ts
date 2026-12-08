@@ -40,10 +40,14 @@ export function generateDashboard(): DashboardData {
     statusDist[status] = (statusDist[status] || 0) + 1
   }
 
-  // 未防治病虫害数
+  // 未防治病虫害数：只有已确认的施药才算落实，撤回/草稿的防治记录不计入。
   const pests = listRows('pest')
   const controls = listRows('control')
-  const controlledPestCodes = new Set(controls.map((c: EntryRow) => String(c['病虫害编号'])))
+  const controlledPestCodes = new Set(
+    controls
+      .filter((c: EntryRow) => String(c.status) === '已确认')
+      .map((c: EntryRow) => String(c['病虫害编号'])),
+  )
   let uncontrolledPests = 0
   for (const p of pests) {
     const pestCode = `PEST-${String(p.id).padStart(3, '0')}`
